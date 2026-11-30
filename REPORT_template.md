@@ -1,4 +1,4 @@
-# Week 12 deployment checkpoint: <fill: group name>
+# Week 12 deployment checkpoint: Causal claims
 
 <!-- Copy this file to REPORT.md. Replace every <fill ...>. Keep the section numbers. About 1,100 to 1,600 words in total is plenty. -->
 
@@ -7,15 +7,15 @@
 |---|---|---|
 | <fill> | Serving lead | <fill> |
 | <fill> | Cost and cloud lead | <fill> |
-| <fill> | Model lead | <fill> |
-| <fill> | Reliability lead | <fill> |
+| Kyle Nguyen | Model lead | Definining the statistical tool that LLMs can call, agent orchestration, model selection |
+| <fill> | Reliability lead | <fill>  |
 | <fill> | Demo and integration lead | <fill> |
 
 ## 2. Our project in one page
-- What the agent does, and for whom: <fill>
-- Tools and MCP servers that exist today: <fill>
+- What the agent does, and for whom: The agent validates a causal claim by the user by (1) using the statistical tools to analyze the claim, (2) uses context from the dataset to support its findings, and (3) generating a response based on the findings. The agent also uses retrieval from MCP PubMed to benchmark the claim against previous research findings.
+- Tools and MCP servers that exist today: The statistical tools include regression analysis, hypothesis testing, and causal inference methods. There is an existing PubMed MCP.
 - What works today, and what is still missing: <fill>
-- Our biggest unknown: <fill>
+- Our biggest unknown: The effectiveness of the agent in real-world scenarios, for example, too complicated dataset, blurring of context.
 
 Readiness status (self-reported, not scored; we will start from this table on Dec 3):
 | Piece | Status (not started / partly / working) | Where it runs today | Evidence (URL, screenshot name, or command) |

@@ -7,8 +7,8 @@ import shop as _shop                      # provided; used by TODO 6
 
 # ---- WHO YOU ARE (4 or 5 members). Roles: Serving lead, Cost and cloud lead, Model lead, Reliability lead,
 #      Demo and integration lead. With 4 members, one person holds both Reliability and Demo.
-GROUP_NAME = "Group ?"
-GROUP = [("Your Name", "Serving lead"), ("Name 2", "Cost and cloud lead"), ("Name 3",
+GROUP_NAME = "Causal Claims"
+GROUP = [("Your Name", "Serving lead"), ("Name 2", "Cost and cloud lead"), ("Kyle Nguyen",
                                                                             "Model lead"), ("Name 4", "Reliability lead"), ("Name 5", "Demo and integration lead")]
 
 # ---- PART B: your serving configuration for the toy server (see toyserve.py). Change it, run
@@ -19,7 +19,7 @@ CONFIG = {"batching": "static", "max_batch": 8, "prefix_cache": False,
 # ---- PART D/B: your decision, as numbers. The self-check recomputes your claimed cost from these.
 CHOICE = {
     "model_class": None,                  # "8B", "32B", "70B" or "hosted"
-    "model_name": "",                     # free text: which model, which version
+    "model_name": None,                     # free text: which model, which version
     # YOUR Week 11 harness pass rate for this model at full precision, e.g. 0.88
     "harness_pass_rate": None,
     # "laptop", "hosted_api", "gpu_cloud" or "hyperscaler"
@@ -94,11 +94,19 @@ def breakeven_tasks_per_month(gpu_price_hr, replicas, api_cost_per_1k, hours=720
 def make_key(run_id, step):
     """TODO 6a. A key that names the INTENDED action, not the attempt: built from the run and the step.
     The same run and step must always give the same key; a different step must give a different key; never use the clock."""
-    raise NotImplementedError("TODO 6a")
+    key = f"{run_id}:{step}"
+    return key
+    # raise NotImplementedError("TODO 6a")
 
 
 def place_order(shop, book, qty, idem_key=None):
     """TODO 6b. The server side of an idempotent order. If idem_key is given and shop.results already holds it,
     return the stored order id and charge nothing. Otherwise charge (shop.charge), store the result under the key
     (if there is one) and return the order id. Without a key, behave like a plain charge."""
-    raise NotImplementedError("TODO 6b")
+    if idem_key and idem_key in shop.results:
+        return shop.results[idem_key]
+    order_id = shop.charge(book, qty)
+    if idem_key:
+        shop.results[idem_key] = order_id
+    return order_id
+    # raise NotImplementedError("TODO 6b")
