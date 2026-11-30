@@ -13,8 +13,8 @@ GROUP = [("Your Name", "Serving lead"), ("Name 2", "Cost and cloud lead"), ("Kyl
 
 # ---- PART B: your serving configuration for the toy server (see toyserve.py). Change it, run
 #      `python toyserve.py`, and look for a config that meets the targets at 10 and 100 users on as few GPUs as you can.
-CONFIG = {"batching": "static", "max_batch": 8, "prefix_cache": False,
-          "weight_bits": 16, "kv_bits": 16, "replicas": 1}
+CONFIG = {"batching": "continuous", "max_batch": 32, "prefix_cache": True,
+          "weight_bits": 8, "kv_bits": 8, "replicas": 2}
 
 # ---- PART D/B: your decision, as numbers. The self-check recomputes your claimed cost from these.
 CHOICE = {
