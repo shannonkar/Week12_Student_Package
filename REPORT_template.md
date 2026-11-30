@@ -8,7 +8,7 @@
 | <fill> | Serving lead | <fill> |
 | <fill> | Cost and cloud lead | <fill> |
 | Kyle Nguyen | Model lead | Definining the statistical tool that LLMs can call, agent orchestration |
-| <fill> | Reliability lead | <fill>  |
+| <Turner Inge> | Agent Integration Lead | Connecting the model, agent loop, MCP server, and application.  |
 | <fill> | Demo and integration lead | <fill> |
 
 ## 2. Our project in one page

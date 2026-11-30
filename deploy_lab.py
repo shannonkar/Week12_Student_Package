@@ -8,7 +8,7 @@ import shop as _shop                      # provided; used by TODO 6
 # ---- WHO YOU ARE (4 or 5 members). Roles: Serving lead, Cost and cloud lead, Model lead, Reliability lead,
 #      Demo and integration lead. With 4 members, one person holds both Reliability and Demo.
 GROUP_NAME = "Causal Claims"
-GROUP = [("Your Name", "Serving lead"), ("Name 2", "Cost and cloud lead"), ("Kyle Nguyen",
+GROUP = [("Turner Inge", "Agent Integration Lead"), ("Name 2", "Cost and cloud lead"), ("Kyle Nguyen",
                                                                             "Model lead"), ("Name 4", "Reliability lead"), ("Name 5", "Demo and integration lead")]
 
 # ---- PART B: your serving configuration for the toy server (see toyserve.py). Change it, run
@@ -18,13 +18,13 @@ CONFIG = {"batching": "continuous", "max_batch": 32, "prefix_cache": True,
 
 # ---- PART D/B: your decision, as numbers. The self-check recomputes your claimed cost from these.
 CHOICE = {
-    "model_class": None,                  # "8B", "32B", "70B" or "hosted"
-    "model_name": None,                     # free text: which model, which version
+    "model_class": "hosted",                  # "8B", "32B", "70B" or "hosted"
+    "model_name": "Google Gemeni",                     # free text: which model, which version
     # YOUR Week 11 harness pass rate for this model at full precision, e.g. 0.88
     "harness_pass_rate": None,
     # "laptop", "hosted_api", "gpu_cloud" or "hyperscaler"
-    "environment": None,
-    "fallback_environment": None,         # a different one from the list above
+    "environment": "hosted_api",
+    "fallback_environment": "laptop",         # a different one from the list above
     # $ per GPU-hour if you chose gpu_cloud or hyperscaler (check a live page)
     "gpu_price_hr": None,
     # $ per million input tokens if you chose hosted_api
